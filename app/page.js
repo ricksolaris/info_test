@@ -31,7 +31,7 @@ export default function Home() {
       
       <main className="bento-grid">
       {/* 主标题区域 - 固定深色背景确保文字清晰 */}
-      <div className="bento-item flex flex-col justify-center p-8 relative overflow-hidden" style={{gridColumn: '1 / 3', gridRow: '1 / 2', background: 'linear-gradient(135deg, #1e1b4b 0%, #312e81 100%)', border: '2px solid #4f46e5', boxShadow: '0 4px 20px rgba(79, 70, 229, 0.4)'}}>
+      <div className="bento-item flex flex-col justify-center p-8 relative overflow-hidden touch-feedback" style={{background: 'linear-gradient(135deg, #1e1b4b 0%, #312e81 100%)', border: '2px solid #4f46e5', boxShadow: '0 4px 20px rgba(79, 70, 229, 0.4)'}}>
         <div className="relative z-10">
           <h1 className="text-6xl font-black mb-4 leading-tight" style={{color: '#ffffff !important'}}>
             <span style={{color: '#ffffff !important', fontWeight: '950', textShadow: '0 3px 6px rgba(0,0,0,0.5)', fontSize: '1.1em', letterSpacing: '0.1em'}}>久溢</span>
@@ -45,7 +45,7 @@ export default function Home() {
       </div>
 
       {/* 专业技能区域 */}
-      <div className="bento-item p-6 relative" style={{gridColumn: '3 / 4', gridRow: '1 / 2'}}>
+      <div className="bento-item p-6 relative touch-feedback">
         <div className="absolute inset-0 bg-gradient-to-br from-purple-500/20 to-pink-500/20"></div>
         <div className="relative z-10 h-full flex flex-col">
           <h3 className="text-2xl font-bold mb-4 text-white">专业技能</h3>
@@ -71,7 +71,7 @@ export default function Home() {
       </div>
 
       {/* 数据可视化区域 */}
-      <div className="bento-item p-6 relative" style={{gridColumn: '4 / 5', gridRow: '1 / 2'}}>
+      <div className="bento-item p-6 relative touch-feedback">
         <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-cyan-500/10"></div>
         <div className="relative z-10 h-full">
           <h3 className="text-2xl font-bold mb-4 text-white">业务数据（季度业务增长率）</h3>
@@ -85,7 +85,7 @@ export default function Home() {
       </div>
 
       {/* 项目经验区域 */}
-      <div className="bento-item p-8 relative" style={{gridColumn: '1 / 3', gridRow: '2 / 4'}}>
+      <div className="bento-item p-8 relative touch-feedback">
         <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-purple-500/10"></div>
         <div className="relative z-10 h-full">
           <h3 className="text-3xl font-bold mb-6 text-white">核心项目经验</h3>
@@ -155,7 +155,7 @@ export default function Home() {
       </div>
 
       {/* 技术栈区域 */}
-      <div className="bento-item p-6 relative" style={{gridColumn: '3 / 4', gridRow: '2 / 4'}}>
+      <div className="bento-item p-6 relative touch-feedback">
         <div className="absolute inset-0 bg-gradient-to-br from-orange-500/10 to-red-500/10"></div>
         <div className="relative z-10">
           <h3 className="text-2xl font-bold mb-4 text-white">技术栈</h3>
@@ -225,7 +225,7 @@ export default function Home() {
       </div>
 
       {/* 联系方式区域 */}
-      <div className="bento-item p-6 relative" style={{gridColumn: '4 / 5', gridRow: '2 / 3'}}>
+      <div className="bento-item p-6 relative touch-feedback">
         <div className="absolute inset-0 bg-gradient-to-br from-teal-500/10 to-green-500/10"></div>
         <div className="relative z-10 h-full flex items-center justify-between">
           <div>
@@ -247,7 +247,7 @@ export default function Home() {
       </div>
 
       {/* 装饰性元素 */}
-      <div className="bento-item relative overflow-hidden" style={{gridColumn: '4 / 5', gridRow: '3 / 4'}}>
+      <div className="bento-item relative overflow-hidden touch-feedback">
         <div className="absolute inset-0 bg-gradient-to-br from-pink-500/20 to-rose-500/20"></div>
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="w-24 h-24 border-2 border-pink-400/30 rounded-full animate-spin" style={{animationDuration: '8s'}}></div>

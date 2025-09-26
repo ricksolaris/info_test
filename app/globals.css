@@ -4,12 +4,61 @@
   box-sizing: border-box;
 }
 
+/* 响应式设计基础设置 */
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+/* 移动端字体大小调整 */
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+}
+
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
   min-height: 100vh;
   color: #ffffff;
   transition: all 0.5s ease;
+  padding: 0;
+  margin: 0;
+}
+
+/* bento-grid 布局样式 */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto auto;
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* 移动端响应式布局 */
+@media (max-width: 1200px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 12px;
+  }
+  
+  /* 移动端主题切换按钮 */
+  .fixed {
+    position: fixed;
+    z-index: 50;
+  }
 }
 
 /* 浅色主题 */
@@ -101,6 +150,304 @@ body.light-theme .bg-white\/5 {
   background-color: rgba(226, 232, 240, 0.4);
 }
 
+/* bento-item 基础样式 */
+.bento-item {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.bento-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* 图表容器响应式 */
+.chart-container {
+  height: 200px;
+  width: 100%;
+}
+
+/* 移动端文字大小响应式调整 */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.5rem !important;
+  }
+  
+  h2 {
+    font-size: 2rem !important;
+  }
+  
+  h3 {
+    font-size: 1.5rem !important;
+  }
+  
+  p {
+    font-size: 1rem !important;
+  }
+  
+  .bento-item {
+    padding: 1rem !important;
+  }
+  
+  .chart-container {
+    height: 150px;
+  }
+  
+  /* 移动端标题区域调整 */
+  .bento-grid > div:nth-child(1) {
+    padding: 1.5rem !important;
+  }
+  
+  /* 移动端图标大小调整 */
+  .fas, .fab {
+    font-size: 1.25rem !important;
+  }
+  
+  /* 移动设备触摸反馈样式 */
+  .touch-feedback {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+  
+  .touch-feedback:active {
+    transform: scale(0.98);
+    transition: transform 0.1s ease;
+  }
+  
+  /* 移动端技术栈网格调整 */
+  .grid-cols-3 {
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  }
+  
+  /* 移动端项目经验网格调整 */
+  .grid-cols-2 {
+    grid-template-columns: 1fr;
+  }
+  
+  /* 移动端标题区域文字大小 */
+  .bento-grid > div:nth-child(1) h1 {
+    font-size: 2rem !important;
+  }
+  
+  .bento-grid > div:nth-child(1) p {
+    font-size: 0.9rem !important;
+  }
+}
+
+/* 手机端特别优化 - 极致紧凑布局 */
+  @media (max-width: 480px) {
+    /* 重置全局样式 */
+    * {
+      box-sizing: border-box;
+    }
+    
+    /* 调整整体布局间距 */
+    .bento-grid {
+      padding: 0.5rem !important;
+      gap: 0.5rem !important;
+      display: block !important;
+      max-width: 100% !important;
+    }
+    
+    /* 调整卡片大小和内边距 */
+    .bento-item {
+      padding: 0.6rem !important;
+      border-radius: 0.5rem !important;
+      width: 100% !important;
+      margin-bottom: 0.5rem !important;
+      display: block !important;
+      float: none !important;
+    }
+    
+    /* 手机端标题区域优化 */
+    .bento-grid > div:nth-child(1) {
+      padding: 0.8rem !important;
+      margin-bottom: 0.5rem !important;
+    }
+    
+    .bento-grid > div:nth-child(1) h1 {
+      font-size: 1.4rem !important;
+      line-height: 1 !important;
+      margin-bottom: 0.4rem !important;
+    }
+    
+    .bento-grid > div:nth-child(1) p {
+      font-size: 0.7rem !important;
+      line-height: 1.3 !important;
+      margin: 0.2rem 0 !important;
+    }
+    
+    /* 手机端图标大小调整 */
+    .fas, .fab {
+      font-size: 1rem !important;
+    }
+    
+    /* 手机端专业技能区域优化 */
+    .bento-grid > div:nth-child(2) {
+      padding: 0.6rem !important;
+      margin-bottom: 0.5rem !important;
+    }
+    
+    /* 手机端专业技能区域文字大小 */
+    .bento-grid > div:nth-child(2) h3 {
+      font-size: 1rem !important;
+      margin-bottom: 0.5rem !important;
+    }
+    
+    .bento-grid > div:nth-child(2) span {
+      font-size: 0.75rem !important;
+      padding: 0.2rem 0.4rem !important;
+      display: inline-block !important;
+      margin-bottom: 0.3rem !important;
+    }
+    
+    /* 手机端图表容器调整 */
+    .chart-container {
+      height: 90px !important;
+      margin: 0.4rem 0 !important;
+    }
+    
+    /* 手机端业务数据区域 */
+    .bento-grid > div:nth-child(3) {
+      padding: 0.6rem !important;
+      margin-bottom: 0.5rem !important;
+    }
+    
+    .bento-grid > div:nth-child(3) h3 {
+      font-size: 1rem !important;
+      margin-bottom: 0.4rem !important;
+    }
+    
+    /* 手机端技术栈调整 */
+    .bento-grid > div:nth-child(4) {
+      padding: 0.6rem !important;
+      margin-bottom: 0.5rem !important;
+    }
+    
+    .bento-grid > div:nth-child(4) h3 {
+      font-size: 1rem !important;
+      margin-bottom: 0.4rem !important;
+    }
+    
+    .grid-cols-3 {
+      grid-template-columns: repeat(4, 1fr) !important;
+      gap: 0.3rem !important;
+    }
+    
+    .bg-white\/10 {
+      padding: 0.5rem !important;
+      font-size: 0.7rem !important;
+      text-align: center !important;
+    }
+    
+    /* 手机端项目经验卡片调整 */
+    .bg-white\/5 {
+      padding: 0.5rem !important;
+      margin-bottom: 0.3rem !important;
+    }
+    
+    .bg-white\/5 h4 {
+      font-size: 0.8rem !important;
+      margin-bottom: 0.3rem !important;
+    }
+    
+    .bg-white\/5 p {
+      font-size: 0.65rem !important;
+      line-height: 1.2 !important;
+      margin: 0.1rem 0 !important;
+    }
+    
+    /* 手机端联系方式区域调整 */
+    .bento-grid > div:nth-child(5) {
+      padding: 0.6rem !important;
+      margin-bottom: 0.5rem !important;
+    }
+    
+    .bento-grid > div:nth-child(5) h3 {
+      font-size: 0.9rem !important;
+      margin-bottom: 0.2rem !important;
+    }
+    
+    .bento-grid > div:nth-child(5) p {
+      font-size: 0.65rem !important;
+      margin: 0.1rem 0 !important;
+    }
+    
+    /* 手机端社交图标调整 */
+    .w-12.h-12 {
+      width: 1.75rem !important;
+      height: 1.75rem !important;
+      padding: 0.3rem !important;
+    }
+    
+    /* 文字大小调整 */
+    h2 {
+      font-size: 1.2rem !important;
+      margin-bottom: 0.4rem !important;
+    }
+    
+    /* 确保卡片内容不会溢出 */
+    .content-overflow-hidden {
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+      overflow-wrap: break-word !important;
+      word-break: break-word !important;
+    }
+    
+    /* 优化滚动体验 */
+    body {
+      overflow-x: hidden !important;
+      -webkit-overflow-scrolling: touch !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      font-size: 14px !important;
+    }
+    
+    /* 调整列表样式 */
+    ul, ol {
+      padding-left: 1rem !important;
+      margin: 0.4rem 0 !important;
+    }
+    
+    li {
+      font-size: 0.65rem !important;
+      line-height: 1.2 !important;
+      margin-bottom: 0.2rem !important;
+    }
+    
+    /* 移除所有固定高度限制 */
+    [style*="height:"] {
+      height: auto !important;
+      min-height: unset !important;
+    }
+    
+    /* 确保所有元素宽度自适应 */
+    [style*="width:"] {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    
+    /* 移除网格定位 */
+    [style*="gridColumn:"] {
+      grid-column: auto !important;
+    }
+    
+    [style*="gridRow:"] {
+      grid-row: auto !important;
+    }
+    
+    /* 确保触摸反馈区域完整 */
+    .touch-feedback {
+      width: 100% !important;
+      display: block !important;
+    }
+  }
+
 body.light-theme .bg-blue-500\/10 {
   background-color: rgba(59, 130, 246, 0.05);
 }
@@ -135,17 +482,16 @@ body.light-theme .bg-green-500\/10 {
 
 .bento-grid {
   display: grid !important;
-  grid-template-columns: 1fr 1fr 1fr 1fr !important;
-  grid-template-rows: 1fr 1fr 1fr !important;
   gap: 1.5rem !important;
-  height: 100vh !important;
-  min-height: 800px !important;
   padding: 2rem !important;
   max-width: 1600px !important;
   margin: 0 auto !important;
-  overflow: hidden !important;
   position: relative !important;
   box-sizing: border-box !important;
+  /* 移除固定高度和溢出隐藏，允许内容正常滚动 */
+  height: auto !important;
+  min-height: auto !important;
+  overflow: visible !important;
 }
 
 
